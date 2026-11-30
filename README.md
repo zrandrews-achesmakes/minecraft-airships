@@ -67,6 +67,14 @@ Before approving a pull request, check its **Checks** tab and confirm that both 
 
 For a change that needs in-game review, record the client and server versions, how you tested, and what you observed. Use two clients for multiplayer checks and a disposable test world for save and reload checks.
 
+### Two-client multiplayer validation
+
+1. Use two Minecraft clients on the same trusted LAN. Match the Minecraft, Fabric Loader, Fabric API, and Airships versions on both clients. For a build from source, use the versions in [`gradle.properties`](gradle.properties) and install the same Airships JAR on both clients.
+2. On the host, create a disposable Creative world. Use **Open to LAN → Start LAN World** in the pause menu. On the second client, join from **Multiplayer**. If the session does not appear in the LAN list, use **Direct Connection** with the host's LAN address and the port shown in the host's chat.
+3. Build a small ship with a deck, a Ship Helm, enough Lift Blocks, and fuel. Have the second player stand on the deck. Take the helm, press **Space** to climb, and use **W A S D** to move. The passenger should see the ship move smoothly and stay on the deck. Press **G** to land and record what both players observed. These are the default controls.
+
+Record the tested commit or exact JAR version, the Minecraft and Fabric versions, the host and client setup, and whether the passenger saw smooth motion and stayed on board. Note any lag, desynchronization, or unexpected movement and how to reproduce it.
+
 ## Known limits (v0.1)
 
 - Ships stay level and turn in 90° steps (no tilting or physics).
