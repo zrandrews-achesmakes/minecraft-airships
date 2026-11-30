@@ -63,6 +63,8 @@ The [Build and test workflow](.github/workflows/build.yml) runs two GitHub Actio
 - **Build + server game tests** runs `./gradlew build runGameTest --no-configuration-cache` and uploads the JARs as `airships-mod`. Look for `server-test-reports` when the run produces reports or logs.
 - **Client game test (headless)** runs `runClientGameTest --no-configuration-cache` using Xvfb with GLX and Mesa software rendering on Linux. Look for `client-test-screenshots` when the run produces screenshots, logs, or crash reports.
 
+Before approving a pull request, check its **Checks** tab and confirm that both jobs passed on the revision you reviewed. If new commits are pushed, wait for the new results and review the updated changes.
+
 For a change that needs in-game review, record the client and server versions, how you tested, and what you observed. Use two clients for multiplayer checks and a disposable test world for save and reload checks.
 
 ## Known limits (v0.1)
