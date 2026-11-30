@@ -1,7 +1,6 @@
 package io.github.achesmakes.airships.ship;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,9 +19,7 @@ public final class ShipTracker {
     private ShipTracker() {}
 
     static void track(ShipEntity ship) {
-        SHIPS.computeIfAbsent(
-                        ship.level(), l -> Collections.newSetFromMap(new ConcurrentHashMap<>()))
-                .add(ship);
+        SHIPS.computeIfAbsent(ship.level(), level -> ConcurrentHashMap.newKeySet()).add(ship);
     }
 
     public static List<ShipEntity> ships(Level level) {
