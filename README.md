@@ -73,7 +73,7 @@ For a change that needs in-game review, record the client and server versions, h
 2. On the host, create a disposable Creative world. Use **Open to LAN → Start LAN World** in the pause menu. On the second client, join from **Multiplayer**. If the session does not appear in the LAN list, use **Direct Connection** with the host's LAN address and the port shown in the host's chat.
 3. Build a small ship with a deck, a Ship Helm, enough Lift Blocks, and fuel. Have the second player stand on the deck. Take the helm, press **Space** to climb, and use **W A S D** to move. The passenger should see the ship move smoothly and stay on the deck. Press **G** to land and record what both players observed. These are the default controls.
 
-Record the tested commit or exact JAR version, the Minecraft and Fabric versions, the host and client setup, and whether the passenger saw smooth motion and stayed on board. Note any lag, desynchronization, or unexpected movement and how to reproduce it.
+Record the tested commit or exact JAR version, the Minecraft and Fabric versions, the host and client setup, and whether the passenger saw smooth motion and stayed on board. Note any lag, desynchronization, or unexpected movement and how to reproduce it. If two builds share a version, record the JAR's SHA-256 so others can identify the exact build.
 
 ## Known limits (v0.1)
 
