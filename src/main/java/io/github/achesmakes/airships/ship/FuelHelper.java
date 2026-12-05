@@ -30,7 +30,8 @@ public final class FuelHelper {
      * On the client this only tells you whether it's fuel (returns 1).
      */
     public static int fuelValue(Level level, ItemStack stack) {
-        if (stack.isEmpty() || !stack.has(DataComponents.COOKING_FUEL)) return 0;
+        if (stack.isEmpty()) return 0;
+        if (!stack.has(DataComponents.COOKING_FUEL)) return 0;
         if (!(level instanceof ServerLevel serverLevel)) return 1;
 
         try {
