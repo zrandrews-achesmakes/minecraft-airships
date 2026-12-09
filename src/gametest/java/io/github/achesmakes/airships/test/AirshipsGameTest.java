@@ -871,4 +871,26 @@ public class AirshipsGameTest {
                 FuelHelper.fuelValue(level, new ItemStack(Items.DIRT)), 0, "dirt is not fuel");
         h.succeed();
     }
+
+    @GameTest
+    public void fuelGaugeStaysWithinPercentRange(GameTestHelper h) {
+        AirshipsConfig cfg = AirshipsConfig.get();
+        int oldMaxFuel = cfg.maxFuel;
+        try {
+            cfg.maxFuel = 100;
+            h.assertValueEqual(
+                    FuelHelper.percent(125),
+                    100,
+                    "fuel gauge percentage for 125 fuel (above capacity)");
+            h.assertValueEqual(
+                    FuelHelper.percent(-25), 0, "fuel gauge percentage for -25 fuel (below zero)");
+            h.assertValueEqual(
+                    FuelHelper.percent(42),
+                    42,
+                    "fuel gauge percentage for 42 fuel (within capacity)");
+        } finally {
+            cfg.maxFuel = oldMaxFuel;
+        }
+        h.succeed();
+    }
 }
