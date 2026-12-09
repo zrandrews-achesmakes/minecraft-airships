@@ -62,6 +62,8 @@ public final class FuelHelper {
     }
 
     public static int percent(int fuel) {
-        return (int) Math.round(100.0 * fuel / Math.max(1, AirshipsConfig.get().maxFuel));
+        int fuelCapacity = Math.max(1, AirshipsConfig.get().maxFuel);
+        int boundedFuel = Math.max(0, Math.min(fuel, fuelCapacity));
+        return (int) Math.round(100.0 * boundedFuel / fuelCapacity);
     }
 }
